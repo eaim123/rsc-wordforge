@@ -1,0 +1,46 @@
+# =========================================================
+# RSC WordForge
+# Git ignore
+# =========================================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Debian packaging
+packaging/
+dist-deb/
+*.deb
+
+# Backups
+backups/
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+*~
+.DS_Store
+
+# IDE / Editors
+.vscode/
+.idea/
+
+# Generated wordlists
+*.txt
+
+# Exception: allow selected project text files if needed later
+!.gitkeep

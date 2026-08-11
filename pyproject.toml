@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rsc-wordforge"
+version = "0.1.0"
+description = "RSC WordForge - Advanced Wordlist Generator"
+authors = [
+    {name = "Eddy Infante M", email = "eddyinfante@gmail.com"}
+]
+requires-python = ">=3.13"
+
+dependencies = [
+    "typer>=0.27.0",
+    "rich>=15.0.0",
+    "pyside6>=6.10.0"
+]
+
+[project.scripts]
+rsc-wordforge = "rscwordforge.cli.main:app"
+rsc-wordforge-gui = "rscwordforge.gui.main:main"
+
+[tool.setuptools.packages.find]
+include = ["rscwordforge*"]
+
+[tool.setuptools.package-data]
+rscwordforge = ["assets/*.png"]
