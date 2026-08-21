@@ -1287,33 +1287,103 @@ class WordForgeWindow(QMainWindow):
 
         if current:
 
-            initial = str(
+            initial_path = (
                 Path(current)
                 .expanduser()
             )
 
         else:
 
-            initial = str(
+            initial_path = (
                 Path.home()
                 / "wordlist.txt"
             )
 
 
-        filename, _ = QFileDialog.getSaveFileName(
+        dialog = QFileDialog(
             self,
             "Guardar wordlist",
-            initial,
-            "Archivos de texto (*.txt);;Todos los archivos (*)",
         )
 
+        dialog.setOption(
+            QFileDialog.Option.DontUseNativeDialog,
+            True,
+        )
 
-        if not filename:
+        dialog.setAcceptMode(
+            QFileDialog.AcceptMode.AcceptSave
+        )
+
+        dialog.setFileMode(
+            QFileDialog.FileMode.AnyFile
+        )
+
+        dialog.setNameFilters(
+            [
+                "Archivos de texto (*.txt)",
+                "Todos los archivos (*)",
+            ]
+        )
+
+        dialog.setDirectory(
+            str(initial_path.parent)
+        )
+
+        dialog.selectFile(
+            initial_path.name
+        )
+
+        screen = self.screen()
+
+        if screen is not None:
+
+            available = (
+                screen.availableGeometry()
+            )
+
+            width = min(
+                760,
+                max(
+                    560,
+                    int(
+                        available.width()
+                        * 0.80
+                    ),
+                ),
+            )
+
+            height = min(
+                520,
+                max(
+                    380,
+                    int(
+                        available.height()
+                        * 0.75
+                    ),
+                ),
+            )
+
+            dialog.resize(
+                width,
+                height,
+            )
+
+
+        if dialog.exec() != QFileDialog.DialogCode.Accepted:
 
             return
 
 
-        path = Path(filename)
+        selected = dialog.selectedFiles()
+
+        if not selected:
+
+            return
+
+
+        path = Path(
+            selected[0]
+        )
 
 
         if not path.suffix:
