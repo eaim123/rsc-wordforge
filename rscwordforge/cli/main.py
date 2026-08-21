@@ -39,12 +39,20 @@ def start():
     try:
         env = os.environ.copy()
 
-        subprocess.Popen(
-            [
+        if getattr(sys, "frozen", False):
+            command = [
+                sys.executable,
+                "__rsc_wordforge_gui__",
+            ]
+        else:
+            command = [
                 sys.executable,
                 "-m",
                 "rscwordforge.gui.main",
-            ],
+            ]
+
+        subprocess.Popen(
+            command,
             stdin=subprocess.DEVNULL,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
