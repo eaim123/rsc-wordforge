@@ -44,3 +44,9 @@ backups/
 
 # Exception: allow selected project text files if needed later
 !.gitkeep
+
+# PyInstaller / portable build
+.venv-build/
+build-pyinstaller/
+dist-pyinstaller/
+*.spec
